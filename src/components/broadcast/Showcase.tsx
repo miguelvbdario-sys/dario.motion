@@ -272,9 +272,12 @@ export default function Showcase({
   active,
   compact,
   pairs,
+  zoomLeft,
 }: {
   /** Phones: the carousel shows two videos stacked per page. */
   pairs?: boolean;
+  /** Fullscreen mark bottom-left (the art has a bug bottom-right). */
+  zoomLeft?: string[];
   loops: string[];
   /** Short description under all the videos, and an optional link button. */
   note?: string;
@@ -314,7 +317,7 @@ export default function Showcase({
     return (
       <div
         key={b}
-        className={styles.cell}
+        className={`${styles.cell} ${zoomLeft?.includes(b) ? styles.zoomLeft : ""}`}
         data-zoom={z || undefined}
         data-cursor={z ? "view" : undefined}
         {...(z && {

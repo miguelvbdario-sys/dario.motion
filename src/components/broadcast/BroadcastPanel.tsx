@@ -364,6 +364,25 @@ export default function BroadcastPanel({
   onPlay: (work: Work, origin: HTMLElement) => void;
 }) {
   const t = useT();
+  /** Results tiles rise in (fade + slide up) once they come on screen, like the rest of the site. */
+  const resultsRef = useRef<HTMLDListElement>(null);
+  const [resultsShown, setResultsShown] = useState(false);
+  useEffect(() => {
+    const el = resultsRef.current;
+    if (!el || resultsShown) return;
+    // (Reduced motion / calm: the CSS shows them straight away.)
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setResultsShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [resultsShown, open]);
   // Chosen video / filter; -1 = the "About the project" tab (where cards open).
   /** Classic layout (no "About the project" tab): videos tabs + preview beside the Index. */
   const classic = !!project.classic && !project.sections;
@@ -718,16 +737,8 @@ export default function BroadcastPanel({
                   <div
                     className={styles.assetsList}
                     data-lenis-prevent
-                    // Phones: keep the list one pixel away from its ends when a
-                    // touch starts, so the finger always scrolls the LIST (at
-                    // an end, the browser would hand the gesture to the page).
-                    onTouchStart={(e) => {
-                      const el = e.currentTarget;
-                      const max = el.scrollHeight - el.clientHeight;
-                      if (max <= 0) return;
-                      if (el.scrollTop <= 0) el.scrollTop = 1;
-                      else if (el.scrollTop >= max) el.scrollTop = max - 1;
-                    }}
+                    // Phones: once the list reaches an end, the finger carries
+                    // on scrolling the page (overscroll-behavior in the CSS).
                   >
                     <p className={styles.assetsTitle}>
                       All assets <span aria-hidden="true">&gt;</span>
@@ -865,7 +876,7 @@ export default function BroadcastPanel({
           {kind === "recopando" && <Recopando active={live} />}
           {kind === "branding" && <MotionBranding active={live} compact={compact} />}
           {kind === "showcase" && sections?.[tab]?.loops && (
-            <Showcase key={sections[tab].label} loops={sections[tab].loops!} verticals={sections[tab].verticals ?? []} zoom={sections[tab].zoom} sound={sections[tab].sound} note={sections[tab].note} cta={sections[tab].cta} pairs={sections[tab].pairs} active={live} compact={compact} />
+            <Showcase key={sections[tab].label} loops={sections[tab].loops!} verticals={sections[tab].verticals ?? []} zoom={sections[tab].zoom} sound={sections[tab].sound} note={sections[tab].note} cta={sections[tab].cta} pairs={sections[tab].pairs} zoomLeft={sections[tab].zoomLeft} active={live} compact={compact} />
           )}
           {kind === "placeholder" && (
             <div className={styles.preview}>
@@ -927,6 +938,7 @@ export default function BroadcastPanel({
                 onClick={watch}
               />
             )}
+            {classic && current && <ZoomIcon />}
             <span className={styles.previewLabel}>
               Preview · Loop{videos && current ? ` · ${pad(active + 1)} / ${pad(videos.length)}` : ""}
             </span>
@@ -1014,9 +1026,9 @@ export default function BroadcastPanel({
             <span>{t("[ Results ]")}</span>
             <span className={styles.resultsSource}>{project.results.source}</span>
           </div>
-          <dl className={styles.resultsGrid}>
-            {project.results.items.map((r) => (
-              <div key={r.label}>
+          <dl ref={resultsRef} className={styles.resultsGrid} data-shown={resultsShown || undefined}>
+            {project.results.items.map((r, i) => (
+              <div key={r.label} style={{ "--i": i } as React.CSSProperties}>
                 <dd>{r.value}</dd>
                 <dt>{t(r.label)}</dt>
               </div>

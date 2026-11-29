@@ -6,12 +6,24 @@ import { useLang } from "@/lib/i18n";
 import styles from "./WhatsAppFab.module.css";
 
 /*
- * Fixed WhatsApp pill (bottom right, black, "Talk to me"): shown between the hero and About me;
- * and opens the chat straight away (new tab on desktop, the app on phones).
- * The number lives in ContactButton.tsx (WHATSAPP).
+ * Fixed pill (bottom right, black): shown from the top until About me.
+ *   - with href (main page): "Let's Make a Project!", text only, opens /contact.
+ *   - without (course page): WhatsApp icon + "Talk to me", opens the chat
+ *     (number in ContactButton.tsx, WHATSAPP).
  */
 /** accent: hover colour (main page red, course purple). */
-export default function WhatsAppFab({ accent = "#e60000", label }: { accent?: string; label?: { en: string; pt: string } }) {
+export default function WhatsAppFab({
+  accent = "#e60000",
+  label,
+  href,
+  text,
+}: {
+  accent?: string;
+  label?: { en: string; pt: string };
+  href?: string;
+  /** WhatsApp only: message already typed in the chat (so Miguel knows where it came from). */
+  text?: string;
+}) {
   // Used on both pages (main EN, course PT), so the text is picked by language here.
   const pt = useLang().lang === "pt";
   const [shown, setShown] = useState(false);
@@ -29,13 +41,14 @@ export default function WhatsAppFab({ accent = "#e60000", label }: { accent?: st
       className={styles.fab}
       data-shown={shown || undefined}
       style={{ "--fab-hover": accent } as React.CSSProperties}
-      href={`https://wa.me/${WHATSAPP}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={pt ? "Falar no WhatsApp" : "Talk on WhatsApp"}
+      data-text={href ? true : undefined}
+      href={href ?? `https://wa.me/${WHATSAPP}${text ? `?text=${encodeURIComponent(text)}` : ""}`}
+      target={href ? undefined : "_blank"}
+      rel={href ? undefined : "noopener noreferrer"}
+      aria-label={href ? undefined : pt ? "Falar no WhatsApp" : "Talk on WhatsApp"}
     >
-      <WhatsAppIcon />
-      <span className={styles.label}>{label ? (pt ? label.pt : label.en) : pt ? "Fale Comigo" : "Talk to me"}</span>
+      {!href && <WhatsAppIcon />}
+      <span className={styles.label}>{label ? (pt ? label.pt : label.en) : pt ? "Fale Comigo" : "Talk To Me"}</span>
     </a>
   );
 }

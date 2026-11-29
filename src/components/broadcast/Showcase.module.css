@@ -542,3 +542,19 @@
 :global([data-theme]:not([data-theme="led-displays"])) .note {
   color: #efeeee;
 }
+
+/* "Watch on YouTube": the project's gradient (CazéTV green), like its highlights. */
+:global([data-theme]:not([data-theme="led-displays"])) .cta:not(:hover) {
+  background: var(--pills, #140000);
+  color: var(--pills-ink, #fff);
+}
+:global([data-theme]:not([data-theme="led-displays"])) .cta:not(:hover) .ctaSquare {
+  background: currentColor;
+}
+
+/* Cards whose art has a bug in the bottom-right corner (QR codes…): the
+   fullscreen mark moves to the bottom left. */
+.zoomLeft .zoomIcon {
+  right: auto;
+  left: 8px;
+}

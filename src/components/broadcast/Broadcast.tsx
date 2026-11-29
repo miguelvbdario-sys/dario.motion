@@ -351,13 +351,21 @@ export default function Broadcast() {
         if (!mq.matches || row.dataset.thumb === undefined) return;
         const title = row.querySelector<HTMLElement>(`:scope > .${styles.content} .${styles.title}`);
         if (!title) return;
-        // The thumbnail's left edge (CSS: right 10px, width 34%) minus 10px,
-        // read from the row so it holds while the row is open too.
-        const r = row.getBoundingClientRect();
-        const edge = r.right - 20 - r.width * 0.34;
-        const box = title.getBoundingClientRect();
-        const width = Math.max(box.width, title.scrollWidth);
-        const room = edge - box.left;
+        // The thumbnail's left edge (CSS: right 10px, width 34%) minus 10px.
+        // Layout sizes (offset*), not getBoundingClientRect: on the first visit
+        // the rows are still mid-entrance (moved/scaled), which made the title
+        // look like it fit and left it under the thumbnail.
+        const rw = row.clientWidth;
+        const edge = rw - 20 - rw * 0.34;
+        let left = 0;
+        let el: HTMLElement | null = title;
+        while (el && el !== row) {
+          left += el.offsetLeft;
+          el = el.offsetParent as HTMLElement | null;
+        }
+        if (el !== row) left = title.getBoundingClientRect().left - row.getBoundingClientRect().left;
+        const width = Math.max(title.offsetWidth, title.scrollWidth);
+        const room = edge - left;
         if (width <= room) return;
         const size = parseFloat(getComputedStyle(title).fontSize);
         row.style.setProperty("--fit", `${Math.max(18, Math.floor((size * room) / width))}px`);
@@ -369,10 +377,13 @@ export default function Broadcast() {
     // the real font right away (not only on the next resize).
     document.fonts?.ready.then(fit);
     document.fonts?.addEventListener?.("loadingdone", fit);
+    // And once more after the loader / hero intro, when everything has settled.
+    const late = [setTimeout(fit, 1200), setTimeout(fit, 3500)];
     mq.addEventListener("change", fit);
     window.addEventListener("resize", fit);
     return () => {
       document.fonts?.removeEventListener?.("loadingdone", fit);
+      late.forEach(clearTimeout);
       mq.removeEventListener("change", fit);
       window.removeEventListener("resize", fit);
     };

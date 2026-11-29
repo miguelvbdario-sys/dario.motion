@@ -6,6 +6,7 @@ import { useTr } from "@/lib/i18n";
 import BoxReveal from "./BoxReveal";
 import CircleText from "./CircleText";
 import ContactButton from "./ContactButton";
+import contactStyles from "./ContactButton.module.css";
 import styles from "./About.module.css";
 
 /*
@@ -69,12 +70,12 @@ export default function About() {
               if (b.href === "#contact")
                 return <ContactButton key={b.label} className={styles.button} dotClass={styles.buttonDot} label={b.label} />;
               // Everything here leaves the portfolio: open it in a new tab.
-              const external = !b.href.startsWith("#");
+              const external = !b.href.startsWith("#") && !b.href.startsWith("/contact");
               return (
                 <a
                   key={b.label}
                   href={b.href}
-                  className={styles.button}
+                  className={`${styles.button} ${b.href === "/contact" ? contactStyles.trigger : ""}`}
                   data-magnetic
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}

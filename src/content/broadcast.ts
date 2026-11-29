@@ -56,6 +56,8 @@ export type BroadcastProject = {
     verticals?: string[];
     /** kind "showcase": loops that open fullscreen on click (base paths). */
     zoom?: string[];
+    /** kind "showcase": fullscreen mark bottom-left (art with a QR code bottom-right). */
+    zoomLeft?: string[];
     /** kind "showcase": zoom loops that open with sound. */
     sound?: string[];
     /** kind "showcase": short text under all the videos, and an optional link button. */
@@ -250,6 +252,7 @@ export const BROADCAST: BroadcastProject[] = [
         note: "CazéTV was the ==official broadcaster== of the FIFA World Cup 2026, live on YouTube. This is how the graphics looked on air.",
         cta: { label: "Watch on YouTube", href: "https://www.youtube.com/watch?v=zPQDvq-Fe0U&t=16178s" },
         pairs: true,
+        zoomLeft: ["/broadcast/copa-cazetv/live-camisa"],
       },
       {
         label: "Bora Copar",

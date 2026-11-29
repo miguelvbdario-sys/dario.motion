@@ -13,9 +13,8 @@ export const ABOUT = {
     "I also mentor over 100 students through the Motion Pro course.",
   ],
   buttons: [
-    // "#contact" opens the WhatsApp / e-mail pop-up (ContactButton.tsx).
-    { label: "Contact me", href: "#contact" },
-    { label: "Access Instagram", href: "https://www.instagram.com/dario.motion/" },
+    // Opens the "What's your Project?" page (/contact).
+    { label: "Contact Me", href: "/contact" },
     { label: "Course page", href: "/course" },
   ],
 };

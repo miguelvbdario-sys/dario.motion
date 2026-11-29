@@ -13,7 +13,7 @@ import { useT } from "@/lib/i18n";
  * It stays an <a> so ABOUT's box reveal treats it like the other buttons.
  */
 export const WHATSAPP = "5521967849102";
-const EMAIL = "miguel@dario-motion.com";
+export const EMAIL = "miguel@dario-motion.com";
 /** The e-mail opens ready to send: address, subject and a first line filled in. */
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Project inquiry")}&body=${encodeURIComponent("Hi Miguel,\n\n")}`;
 

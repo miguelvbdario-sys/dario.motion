@@ -35,6 +35,50 @@
   height: 28px;
 }
 
+/* Text only (no icon): red pill with a white dot and an arrow, so it reads as a button. */
+.fab[data-text] {
+  padding: 0 20px 0 22px;
+  border-color: var(--fab-hover);
+  background: var(--fab-hover);
+  color: #fff;
+  box-shadow:
+    0 6px 20px rgb(0 0 0 / 0.45),
+    0 0 22px color-mix(in srgb, var(--fab-hover) 55%, transparent);
+}
+
+.fab[data-text]::after {
+  content: "→";
+  font-size: 1.1em;
+  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fab[data-text][data-shown]:hover {
+    border-color: #efeeee;
+    background: #efeeee;
+    color: #140000;
+  }
+
+  .fab[data-text][data-shown]:hover::after {
+    translate: 3px 0;
+  }
+}
+
+.fab[data-text]::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fab[data-text][data-shown]:hover::before {
+    background: var(--fab-hover);
+  }
+}
+
 .fab[data-shown] {
   opacity: 1;
   scale: 1;
@@ -68,5 +112,19 @@
   .fab svg {
     width: 26px;
     height: 26px;
+  }
+
+  /* Phones: smaller project pill. */
+  .fab[data-text] {
+    right: 16px;
+    gap: 8px;
+    height: 38px;
+    padding: 0 15px;
+    font-size: 12.5px;
+  }
+
+  .fab[data-text]::before {
+    width: 6px;
+    height: 6px;
   }
 }

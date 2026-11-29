@@ -1137,3 +1137,22 @@
     order: 2;
   }
 }
+
+/* Phones: the three projects fit in two lines, with less space above and below. */
+@media (max-width: 599px) {
+  .split > .splitMedia {
+    margin: 4px 0 12px;
+  }
+  .split .projectList {
+    gap: 6px;
+    margin-top: 0;
+  }
+  .split .projectList li {
+    gap: 7px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .pitch {
+    margin-top: 48px;
+  }
+}

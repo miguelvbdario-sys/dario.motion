@@ -14,7 +14,7 @@ export default function CoursePage() {
   return (
     <LangProvider source="pt">
       <Course />
-      <WhatsAppFab accent="#c750ff" />
+      <WhatsAppFab accent="#c750ff" text="Olá! Vim pelo site e quero saber mais sobre o curso Motion Pro." />
     </LangProvider>
   );
 }

@@ -3972,3 +3972,52 @@
     letter-spacing: 0.02em;
   }
 }
+
+/* Results tiles: rise and fade in once on screen (BroadcastPanel), one after the other. */
+.resultsGrid > div {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.7s ease-out calc(var(--i, 0) * 90ms),
+    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms);
+}
+.resultsGrid[data-shown] > div {
+  opacity: 1;
+  translate: 0 0;
+}
+:global(html[data-calm]) .resultsGrid > div {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .resultsGrid > div {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Paris (Medal / Athlete screens) on phones: room above the banner art, and the
+   video overlaps the arts by a pixel so no light seam shows between them. */
+@media (max-width: 767px), (max-aspect-ratio: 3/4) {
+  .accBody > .paper {
+    padding-top: 18px;
+  }
+  .paper > .preview {
+    margin: -1px 0;
+  }
+  .paper > .preview video,
+  .paper > .preview iframe,
+  .paper > .preview img {
+    scale: 1.02;
+  }
+
+  /* All assets: half as tall, and the page scrolls on past its ends. */
+  .swipeView[data-assets] {
+    height: min(35vh, 230px);
+  }
+  .assetsList {
+    overscroll-behavior: auto;
+  }
+}
