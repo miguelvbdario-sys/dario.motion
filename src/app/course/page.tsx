@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Course from "@/components/course/Course";
 import { LangProvider } from "@/lib/i18n";
+import WhatsAppFab from "@/components/whatsapp/WhatsAppFab";
 
 export const metadata: Metadata = {
   title: "Motion Pro — Curso de After Effects | Miguel Dario",
@@ -13,6 +14,7 @@ export default function CoursePage() {
   return (
     <LangProvider source="pt">
       <Course />
+      <WhatsAppFab accent="#c750ff" />
     </LangProvider>
   );
 }

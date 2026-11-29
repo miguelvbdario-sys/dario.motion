@@ -109,3 +109,4 @@ export function useTr<D>(data: D): D {
     return walk(data) as D;
   }, [data, t]);
 }
+

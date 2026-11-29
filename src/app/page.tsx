@@ -38,6 +38,8 @@ export default function Home() {
       {/* Works: the side-scrolling carousel of cards. */}
       <ScrollType outline="More" text="Works" index="02" dir={-1} />
       <WorksCarousel />
+      {/* From here on the WhatsApp button hides (WhatsAppFab). */}
+      <div id="about-start" aria-hidden="true" />
       <ScrollType text="About me" index="03" />
       {/* Scroll sequence: video cuts, then the name opens into the red of ABOUT. */}
       <AboutIntro />
@@ -48,7 +50,7 @@ export default function Home() {
       {/* Scroll progress as an After Effects timeline, with section markers (and back to top on phones). */}
       <Timeline />
       {/* Fixed WhatsApp button, after the hero. */}
-      <WhatsAppFab />
+      <WhatsAppFab label={{ en: "Let's Make a Project!", pt: "Qual o seu projeto?" }} />
     </main>
   );
 }

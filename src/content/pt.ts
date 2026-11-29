@@ -51,6 +51,7 @@ export const PT: Record<string, string> = {
   Process: "Processo",
   "Member team": "Membros da equipe",
   "Talk on WhatsApp": "Falar no WhatsApp",
+  "Talk to me": "Fale Comigo",
   "Results": "Resultados",
   "[ Results ]": "[ Resultados ]",
   "Rating points on Record, the channel's biggest ever": "Pontos de audiência na Record, a maior da história do canal",
