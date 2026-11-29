@@ -142,8 +142,8 @@ export default function WorksCarousel() {
       const m = motion.current;
       const dt = Math.min(deltaMs / 1000, 0.1);
 
-      // Drift eases to a stop while a panel is hovered, and back up after.
-      const target = m.hovered >= 0 || m.dragging || still ? 0 : DRIFT;
+      // Drift never stops on hover (only while dragging or with animations off).
+      const target = m.dragging || still ? 0 : DRIFT;
       m.speed += (target - m.speed) * (1 - Math.exp(-dt * BRAKE));
       if (!m.dragging && !m.tweening) {
         m.offset += (m.speed + m.flick) * dt;

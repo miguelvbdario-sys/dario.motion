@@ -1,0 +1,60 @@
+/* Fixed WhatsApp button (WhatsAppFab.tsx), right side, above the page timeline
+   and inside the CRT curve. Where to change: right / bottom / size. */
+.fab {
+  position: fixed;
+  z-index: 42;
+  right: clamp(48px, 4vw, 72px);
+  bottom: calc(clamp(14px, 2.2vh, 26px) + 58px);
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  scale: 0.8;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease-in,
+    scale 0.15s ease-in;
+}
+
+.fab svg {
+  width: 28px;
+  height: 28px;
+}
+
+.fab[data-shown] {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fab[data-shown]:hover {
+    scale: 1.08;
+  }
+}
+
+/* Not over a fullscreen video. */
+:global(html[data-player]) .fab {
+  display: none;
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 3/4) {
+  .fab {
+    right: 18px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 52px);
+    width: 50px;
+    height: 50px;
+  }
+
+  .fab svg {
+    width: 26px;
+    height: 26px;
+  }
+}

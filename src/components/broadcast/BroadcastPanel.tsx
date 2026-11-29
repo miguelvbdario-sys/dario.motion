@@ -1007,6 +1007,24 @@ export default function BroadcastPanel({
         <Marked text={project.desc} />
       </p>
 
+      {/* Audience numbers: what the work reached on air. */}
+      {project.results && (
+        <section className={styles.results} aria-label={t("Results")}>
+          <div className={styles.stripHead}>
+            <span>{t("[ Results ]")}</span>
+            <span className={styles.resultsSource}>{project.results.source}</span>
+          </div>
+          <dl className={styles.resultsGrid}>
+            {project.results.items.map((r) => (
+              <div key={r.label}>
+                <dd>{r.value}</dd>
+                <dt>{t(r.label)}</dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* Tabs (sections), the video selector, or plain filters. */}
       {compact ? (
         // Phones: vertical tabs (About first); the Paulistão scoreboard is always

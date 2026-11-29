@@ -87,6 +87,8 @@ export type BroadcastProject = {
   videos?: { title: string; vimeo: string; /** Banner art shown above the video (Paris layout). */ top?: string; /** Own footer art (else the card's frameBottom). */ bottom?: string }[];
   /** Art shown under the video when the videos have a `top` banner. */
   frameBottom?: string;
+  /** Audience numbers shown under the card's description (value, label, source line). */
+  results?: { items: { value: string; label: string }[]; source: string };
   /** "On air" strip: short loops of how it looked live. */
   onAir?: { src: string; poster: string }[];
   /**
@@ -115,6 +117,17 @@ export type BroadcastProject = {
 export const BROADCAST: BroadcastProject[] = [
   {
     id: "paulistao",
+    results: {
+      items: [
+        { value: "31.6", label: "Rating points on Record, the channel's biggest ever" },
+        { value: "76M", label: "People reached on Record" },
+        { value: "2.1M", label: "Average audience on CazéTV" },
+        { value: "32M", label: "Devices on CazéTV" },
+        { value: "1.5M", label: "Top audience on TNT Sports" },
+        { value: "5.1M", label: "People reached on TNT Sports" },
+      ],
+      source: "Kantar IBOPE Media · YouTube Analytics",
+    },
     logo: "/broadcast/logos/paulistao.webp",
     title: "Paulistão Broadcast",
     meta: "Scoreboard · Goal · Shields",
@@ -202,6 +215,15 @@ export const BROADCAST: BroadcastProject[] = [
   },
   {
     id: "world-cup-2026",
+    results: {
+      items: [
+        { value: "2.5B", label: "Views" },
+        { value: "5.8M", label: "Average devices per minute (up from 2.2M)" },
+        { value: "Top 20", label: "The 20 biggest live streams in YouTube history are from the 2026 World Cup" },
+        { value: "23.9M", label: "Record live: France x Spain, YouTube's biggest ever" },
+      ],
+      source: "YouTube Analytics · CazéTV",
+    },
     logo: "/broadcast/logos/fifa.webp",
     title: "2026 World Cup",
     meta: "CazéTV Live",
@@ -246,6 +268,14 @@ export const BROADCAST: BroadcastProject[] = [
   },
   {
     id: "olympics-paris-2024",
+    results: {
+      items: [
+        { value: "758M", label: "Views" },
+        { value: "43M", label: "Different devices reached" },
+        { value: "4.8M", label: "Peak concurrent viewers" },
+      ],
+      source: "YouTube Analytics · CazéTV",
+    },
     logo: "/broadcast/logos/olympics.svg",
     title: "2024 Olympics Paris",
     meta: "CazéTV Live",

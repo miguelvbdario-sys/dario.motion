@@ -34,6 +34,17 @@
   white-space: nowrap;
 }
 
+/* Client logos: same strip height as the text (1em line + 1.1em padding each side). */
+.logoItem {
+  padding: 0.5em 0;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 2.2em;
+}
+
 .sep {
   margin: 0 3.5em 0 2.6em;
 }

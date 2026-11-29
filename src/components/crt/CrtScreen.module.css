@@ -28,3 +28,10 @@
   display: block;
   pointer-events: none;
 }
+
+/* Fullscreen player open (WorkPlayer sets html[data-player]): no CRT at all,
+   the video plays clean and the GPU skips the bulge filter. */
+:global(html[data-player]) .bulge,
+:global(html[data-player]) .glass {
+  display: none;
+}

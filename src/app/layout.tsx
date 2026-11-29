@@ -1,4 +1,5 @@
 ﻿import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { inter, mono, tusker, wildest } from "./fonts";
@@ -81,6 +82,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CustomCursor />
         {/* Magnetic buttons and decoding labels. */}
         <Effects />
+        {/* Visits (Vercel Analytics, no cookies). */}
+        <Analytics />
       </body>
     </html>
   );

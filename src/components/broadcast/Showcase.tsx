@@ -199,6 +199,8 @@ export function Lightbox({
   useEffect(() => {
     const lenis = (window as unknown as { lenis?: { stop: () => void; start: () => void } }).lenis;
     lenis?.stop();
+    const html = document.documentElement;
+    html.dataset.player = ""; // hides the CRT lines (CrtScreen.module.css)
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       else if (e.key === "ArrowLeft") onPrev?.();
@@ -208,6 +210,7 @@ export function Lightbox({
     return () => {
       window.removeEventListener("keydown", key);
       lenis?.start();
+      delete html.dataset.player;
     };
   }, [onClose, onPrev, onNext]);
   return createPortal(

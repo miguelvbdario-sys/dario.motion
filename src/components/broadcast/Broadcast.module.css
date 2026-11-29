@@ -1003,6 +1003,37 @@
   text-transform: uppercase;
 }
 
+/* Logo tiles: same box and the same inner margin for every logo; each logo
+   fits inside (tall ones by height, wide ones by width). The odd last one
+   spans the row. */
+.processChannels .processChannel {
+  display: grid;
+  place-items: center;
+  height: calc(var(--s) * 58);
+  padding: calc(var(--s) * 12);
+}
+
+.processChannels .processChannel:last-child:nth-child(even) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 2px);
+}
+
+.processChannels .processChannel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.processChannel img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  /* Tile height minus the padding on both sides. */
+  max-height: calc(var(--s) * 34);
+  object-fit: contain;
+}
+
 @media (max-width: 767px) {
   .process {
     grid-template-columns: minmax(0, 1fr);
@@ -3692,8 +3723,7 @@
 }
 /* Paulistão "About" (BroadcastProcess): team tile and broadcasters in the
    project's gradient, white copy, light "[ On air ]" label. */
-.panel[data-theme]:not([data-theme="led-displays"]) .processStats > .processTeam,
-.panel[data-theme]:not([data-theme="led-displays"]) .processChannels > .processChannel {
+.panel[data-theme]:not([data-theme="led-displays"]) .processStats > .processTeam {
   background: var(--pills);
   color: var(--pills-ink, #fff);
 }
@@ -3854,5 +3884,91 @@
   .boardStack:has(> .screenLoops) > .screenLoops > .loopsGrid {
     grid-column: 2;
     grid-row: 2;
+  }
+}
+
+/* ---------- Results: audience numbers under the card's description ---------- */
+.results {
+  margin: calc(var(--s) * 4) 0 calc(var(--s) * 22);
+}
+
+.resultsSource {
+  opacity: 0.55;
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--s) * 150), 1fr));
+  gap: 4px;
+  margin: 0;
+}
+
+.resultsGrid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: calc(var(--s) * 14) calc(var(--s) * 16);
+  border-radius: 5px;
+  background: #111;
+}
+
+.resultsGrid dd {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: calc(var(--s) * 40);
+  font-weight: 700;
+  line-height: 1;
+  color: #efeeee;
+}
+
+.resultsGrid dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(239 238 238 / 0.6);
+}
+
+@media (max-width: 767px), (max-aspect-ratio: 3/4) {
+  .results {
+    margin-bottom: 16px;
+  }
+
+  .resultsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resultsGrid dd {
+    font-size: 28px;
+  }
+
+  .resultsSource {
+    display: none;
+  }
+}
+
+/* Phones: small tiles, three per row; when that would leave one alone on the
+   last row (4, 7… numbers), two per row instead. */
+@media (max-width: 767px), (max-aspect-ratio: 3/4) {
+  .resultsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .resultsGrid:has(> div:nth-child(3n + 1):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resultsGrid > div {
+    padding: 10px 8px;
+  }
+
+  .resultsGrid dd {
+    font-size: 22px;
+  }
+
+  .resultsGrid dt {
+    font-size: 9px;
+    letter-spacing: 0.02em;
   }
 }

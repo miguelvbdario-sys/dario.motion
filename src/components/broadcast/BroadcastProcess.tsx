@@ -16,7 +16,7 @@ const STATS = [
   { value: "3", label: "Months" },
   { value: String(PAULISTAO_ASSET_COUNT), label: "Assets" },
   { value: "16", label: "Clubs" },
-  { value: "4", label: "Broadcasters" },
+  { value: "7", label: "Broadcasters" },
 ];
 
 const STEPS = [
@@ -62,7 +62,16 @@ const STEPS = [
   },
 ];
 
-const CHANNELS = ["TNT", "HBO", "Record", "CazéTV"];
+/** On air: every channel that showed the graphics (logos cut from the FPF deck, /public/broadcast/channels). */
+const CHANNELS = [
+  { name: "TNT Sports", logo: "tnt", w: 180, h: 56 },
+  { name: "HBO Max", logo: "hbo", w: 100, h: 70 },
+  { name: "Record", logo: "record", w: 304, h: 117 },
+  { name: "CazéTV", logo: "caze", w: 152, h: 78 },
+  { name: "UOL", logo: "uol", w: 175, h: 64 },
+  { name: "Nosso Futebol", logo: "nosso-futebol", w: 235, h: 124 },
+  { name: "Zapping", logo: "zapping", w: 172, h: 29 },
+];
 
 /** Small, simplified app marks shown next to the tool name. */
 function ToolIcon({ tool }: { tool: string }) {
@@ -155,12 +164,13 @@ export default function BroadcastProcess({ active, lead }: { active: boolean; le
             <dt>{t("Member team")}</dt>
           </div>
         </dl>
-        {/* On air: the four broadcasters, 2 × 2 under the stats. */}
+        {/* On air: the seven channels as logos, two per row under the stats. */}
         <div className={styles.processChannels}>
           <span className={styles.sideLabel}>{t("[ On air ]")}</span>
           {CHANNELS.map((c) => (
-            <span key={c} className={styles.processChannel}>
-              {c}
+            <span key={c.logo} className={styles.processChannel}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/broadcast/channels/${c.logo}.webp`} alt={c.name} width={c.w} height={c.h} loading="lazy" decoding="async" />
             </span>
           ))}
         </div>

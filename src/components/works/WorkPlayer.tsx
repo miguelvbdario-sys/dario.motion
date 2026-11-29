@@ -67,6 +67,7 @@ export default function WorkPlayer({ work, onClose, origin }: WorkPlayerProps) {
       el.showModal();
       lenis()?.stop();
       document.documentElement.style.overflow = "hidden";
+      document.documentElement.dataset.player = "";
       // Opened by a click, so the browser allows sound.
       video.current?.play().catch(() => {});
       closing.current = false;
@@ -131,6 +132,7 @@ export default function WorkPlayer({ work, onClose, origin }: WorkPlayerProps) {
       video.current?.pause();
       lenis()?.start();
       document.documentElement.style.overflow = "";
+      delete document.documentElement.dataset.player;
       gsap.set(el, { clearProps: "opacity" });
       closing.current = false;
       onClose();

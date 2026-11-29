@@ -6,6 +6,7 @@ import AboutIntro from "@/components/about/AboutIntro";
 import Timeline from "@/components/timeline/Timeline";
 import Loader from "@/components/loader/Loader";
 import ScrollType from "@/components/effects/ScrollType";
+import WhatsAppFab from "@/components/whatsapp/WhatsAppFab";
 
 export default function Home() {
   return (
@@ -46,6 +47,8 @@ export default function Home() {
 
       {/* Scroll progress as an After Effects timeline, with section markers (and back to top on phones). */}
       <Timeline />
+      {/* Fixed WhatsApp button, after the hero. */}
+      <WhatsAppFab />
     </main>
   );
 }

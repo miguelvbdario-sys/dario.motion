@@ -12,12 +12,12 @@ import { useT } from "@/lib/i18n";
  * Where to change them: WHATSAPP (digits only, with country code) and EMAIL.
  * It stays an <a> so ABOUT's box reveal treats it like the other buttons.
  */
-const WHATSAPP = "5521967849102";
+export const WHATSAPP = "5521967849102";
 const EMAIL = "miguel@dario-motion.com";
 /** The e-mail opens ready to send: address, subject and a first line filled in. */
 const MAILTO = `mailto:${EMAIL}?subject=${encodeURIComponent("Project inquiry")}&body=${encodeURIComponent("Hi Miguel,\n\n")}`;
 
-function WhatsAppIcon() {
+export function WhatsAppIcon() {
   return (
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       <path
