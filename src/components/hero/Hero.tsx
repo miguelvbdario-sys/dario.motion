@@ -76,7 +76,7 @@ const courseHref = ABOUT.buttons.find((b) => b.label === "Course page")?.href ??
 const PILLS = [
   { label: "Projects", href: "#broadcast" },
   { label: "Standalones", href: "#works-carousel" },
-  { label: "Contact", href: "#about" },
+  { label: "Contact", href: "/contact" },
   { label: "Course", href: courseHref === "#" ? "#about" : courseHref },
 ];
 
@@ -462,7 +462,7 @@ export default function Hero() {
           <nav className={styles.nav} aria-label="Sections">
             {PILLS.map((pill) => {
               // Anything that leaves the page (course, other sites) opens in a new tab.
-              const external = !pill.href.startsWith("#");
+              const external = !pill.href.startsWith("#") && !pill.href.startsWith("/contact");
               return (
                 <a
                   key={pill.label}
