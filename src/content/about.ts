@@ -14,7 +14,7 @@ export const ABOUT = {
   ],
   buttons: [
     // Opens the "What's your Project?" page (/contact).
-    { label: "Contact Me", href: "/contact" },
+    { label: "Contact Me", href: "/contact", note: "Reply within 48h" },
     { label: "Course page", href: "/course" },
   ],
 };

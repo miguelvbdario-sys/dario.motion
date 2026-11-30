@@ -335,8 +335,7 @@ export const BROADCAST: BroadcastProject[] = [
         label: "NBA Style",
         kind: "showcase",
         loops: ["final-flamengo", "final-palmeiras"].map((n) => `/broadcast/nba-style/${n}`),
-        // Add "process-2" here when the second process video arrives.
-        verticals: ["/broadcast/nba-style/process-1"],
+        verticals: [1, 2].map((n) => `/broadcast/nba-style/process-${n}`),
         zoom: ["final-flamengo", "final-palmeiras"].map((n) => `/broadcast/nba-style/${n}`),
         note: "Reimagining Brazilian teams in the ==NBA motion style==.",
       },

@@ -132,7 +132,8 @@
 
 .buttons {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
   margin-top: calc(var(--s) * 8);
 }
@@ -168,6 +169,68 @@
   .button:hover {
     background: #efeeee;
     color: var(--ink);
+  }
+}
+
+/* Contact Me = the main action: wide block with a note line and an arrow. */
+.primary {
+  width: min(100%, calc(var(--s) * 380));
+  padding: 1em 1.25em;
+  gap: 0.9em;
+}
+
+.primaryText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15em;
+  line-height: 1.1;
+}
+
+.primaryLabel {
+  font-size: calc(var(--s) * 21);
+  font-weight: 700;
+}
+
+.primaryNote {
+  font-size: calc(var(--s) * 13);
+  opacity: 0.6;
+}
+
+.primaryArrow {
+  font-size: calc(var(--s) * 22);
+  transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+  .primary:hover .primaryArrow {
+    transform: translateX(4px);
+  }
+}
+
+/* Course page = secondary: a plain underlined link under the block. */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.3em;
+  color: #140000;
+  font-family: var(--font-sans);
+  font-size: calc(var(--s) * 18);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.textLinkIcon {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+@media (hover: hover) {
+  .textLink:hover {
+    color: #efeeee;
   }
 }
 
@@ -234,6 +297,23 @@
     gap: 0.6em;
     padding: 0.65em 0.95em;
     font-size: 14px;
+  }
+
+  .primary {
+    width: min(100%, 250px);
+    padding: 0.8em 0.95em;
+  }
+
+  .primaryLabel {
+    font-size: 17px;
+  }
+
+  .primaryNote {
+    font-size: 11px;
+  }
+
+  .textLink {
+    font-size: 15px;
   }
 }
 

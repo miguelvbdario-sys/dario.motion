@@ -28,6 +28,7 @@ export const PT: Record<string, string> = {
   "I also mentor over 100 students through the Motion Pro course.":
     "Também sou mentor de mais de 100 alunos no curso Motion Pro.",
   "Contact Me": "Fale Comigo",
+  "Reply within 48h": "Resposta em até 48h",
   "Access Instagram": "Acessar Instagram",
   "Course page": "Página do curso",
   "[ Contact ]": "[ Contato ]",

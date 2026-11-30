@@ -69,19 +69,32 @@ export default function About() {
             {ABOUT.buttons.map((b) => {
               if (b.href === "#contact")
                 return <ContactButton key={b.label} className={styles.button} dotClass={styles.buttonDot} label={b.label} />;
-              // Everything here leaves the portfolio: open it in a new tab.
-              const external = !b.href.startsWith("#") && !b.href.startsWith("/contact");
+              // Contact Me = the main action (wide block, note, arrow); the course is a plain link.
+              if (b.href === "/contact")
+                return (
+                  <a key={b.label} href={b.href} className={`${styles.button} ${styles.primary} ${contactStyles.trigger}`} data-magnetic>
+                    <span className={styles.buttonDot} aria-hidden="true" />
+                    <span className={styles.primaryText}>
+                      <span className={styles.primaryLabel}>{b.label}</span>
+                      {"note" in b && b.note ? <span className={styles.primaryNote}>{b.note}</span> : null}
+                    </span>
+                    <span className={styles.primaryArrow} aria-hidden="true">→</span>
+                  </a>
+                );
+              const external = !b.href.startsWith("#");
               return (
                 <a
                   key={b.label}
                   href={b.href}
-                  className={`${styles.button} ${b.href === "/contact" ? contactStyles.trigger : ""}`}
-                  data-magnetic
+                  className={styles.textLink}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
                 >
-                  <span className={styles.buttonDot} aria-hidden="true" />
-                  {b.label}
+                  <svg className={styles.textLinkIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 9 12 5 2 9l10 4 10-4v6" />
+                    <path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4" />
+                  </svg>
+                  {b.label} <span aria-hidden="true">→</span>
                 </a>
               );
             })}
