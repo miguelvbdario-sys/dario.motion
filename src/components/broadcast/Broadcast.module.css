@@ -2339,6 +2339,13 @@
   .mascots > .teamSelect {
     display: block;
   }
+
+  /* Open list takes its own space (pushes the video down): floating over it,
+     the accordion body (overflow hidden) cut the list after two teams. */
+  .mascots .teamList {
+    position: static;
+    margin-top: 4px;
+  }
 }
 
 /* Phones: home | away side by side (50/50) above the board, both in the home
